@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-surface": "#e5e2e1",
+            "surface-container": "#201f1f",
+            "on-error-container": "#ffdad6",
+            "surface-bright": "#393939",
+            "secondary-fixed-dim": "#5ddda1",
+            "surface-container-low": "#1c1b1b",
+            "surface-tint": "#7ed99e",
+            "primary": "#7ed99e",
+            "on-primary-fixed-variant": "#00522d",
+            "surface-variant": "#353534",
+            "on-tertiary-fixed": "#3e0500",
+            "on-tertiary-fixed-variant": "#802918",
+            "secondary-fixed": "#7bfabb",
+            "surface-container-lowest": "#0e0e0e",
+            "outline-variant": "#3f4941",
+            "on-surface-variant": "#becabe",
+            "primary-fixed-dim": "#7ed99e",
+            "on-secondary-fixed": "#002112",
+            "on-primary-fixed": "#00210f",
+            "on-background": "#e5e2e1",
+            "error": "#ffb4ab",
+            "on-primary-container": "#003119",
+            "surface-container-highest": "#353534",
+            "on-tertiary": "#611205",
+            "surface": "#131313",
+            "on-secondary-fixed-variant": "#005234",
+            "tertiary-fixed": "#ffdad3",
+            "on-secondary": "#003823",
+            "surface-dim": "#131313",
+            "inverse-primary": "#006d3d",
+            "secondary-container": "#08a56e",
+            "inverse-on-surface": "#313030",
+            "error-container": "#93000a",
+            "on-tertiary-container": "#570b01",
+            "primary-container": "#47a26b",
+            "tertiary": "#ffb4a5",
+            "background": "#131313",
+            "outline": "#889489",
+            "on-error": "#690005",
+            "surface-container-high": "#2a2a2a",
+            "secondary": "#5ddda1",
+            "on-primary": "#00391d",
+            "tertiary-container": "#e07059",
+            "on-secondary-container": "#00311d",
+            "inverse-surface": "#e5e2e1",
+            "tertiary-fixed-dim": "#ffb4a5",
+            "primary-fixed": "#9af6b8"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Manrope"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-panel {
+      background: rgba(53, 53, 52, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .vitality-ring {
+      background: conic-gradient(from 0deg, #7ed99e var(--progress), #353534 var(--progress));
+    }
+    .ghost-border {
+      border: 1px solid rgba(136, 148, 137, 0.15);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body min-h-screen pb-24">
+<!-- Top App Bar (Shared Component) -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden ghost-border">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClhTxkFI6KxVSib9rVJ49PnjE31EEAVGEguYKz4NjS1eixDuVx0U9up-J0RvS6lLjB61iDinEwQReXk1OJbZueQ5SkwM5J13qOw9NBXqHb4-Jhgtao32gC2ZQKgfnq2bIokBbI4HHxycZQrX2DJFbxiOC63ZYyP-_btAjpG2eqHLA6pJqqX_YEG0zvhdIyd7EpNvUi4sx8uli_srw8qbY3O8Qkov-OdtpdbjJ6ln3YgbMWoNv2UryLg_VIbMv4daK0xyZRWgCd3kmb"/>
+</div>
+<h1 class="font-headline text-xl font-bold tracking-tight text-on-surface">HealthSync</h1>
+</div>
+<div class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+</header>
+<main class="px-6 pt-8 space-y-10">
+<!-- Hero Section: Daily Nutrition Overview -->
+<section class="relative">
+<div class="flex flex-col gap-1">
+<span class="font-label text-xs uppercase tracking-widest text-primary font-semibold">Regional Meal Ledger</span>
+<h2 class="font-headline text-4xl font-extrabold tracking-tighter">1,840 <span class="text-lg font-medium text-on-surface-variant">kcal</span></h2>
+<p class="text-on-surface-variant font-label text-sm mt-1">560 kcal remaining for the day</p>
+</div>
+<!-- Macro Bento Grid -->
+<div class="grid grid-cols-3 gap-3 mt-8">
+<div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 ghost-border">
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Protein</span>
+<span class="font-headline text-xl font-bold">112g</span>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+</div>
+<div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 ghost-border">
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Carbs</span>
+<span class="font-headline text-xl font-bold">210g</span>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[80%]"></div>
+</div>
+</div>
+<div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2 ghost-border">
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-wider">Fats</span>
+<span class="font-headline text-xl font-bold-variant text-tertiary">42g</span>
+<div class="h-1 bg-surface-container-lowest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary-container w-[45%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Water Intake: Glassmorphism Floating Card -->
+<section class="glass-panel rounded-2xl p-6 flex items-center justify-between border border-white/5 shadow-2xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="opacity">opacity</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg">Hydration</h3>
+<p class="font-label text-xs text-on-surface-variant">2.4L of 3.0L goal reached</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary transition-transform active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</section>
+<!-- Meal Ledger: The Detailed List -->
+<section class="space-y-6">
+<h3 class="font-headline text-2xl font-bold tracking-tight">Today's Meals</h3>
+<div class="space-y-4">
+<!-- Breakfast -->
+<div class="bg-surface-container rounded-2xl overflow-hidden ghost-border">
+<div class="p-5 flex gap-5">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Appam" class="w-full h-full object-cover" data-alt="Traditional Kerala Appam and vegetable stew" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgKHwvP9zhuO5PxnmTHuMQ0EewSektqg9mXTaWUMgBDWtCvNOVzXjKwU1Xv8w3ypXa7HdcCAWJGtemjBtkcoFTHpGRtfjfUvcKg-kCBPzKla2Gf3cq3dZ92-4ZEr-Raz_Lb1OzTKUZPdPfDX_cPwDw0iXtqhXxxKZmawoDlf1GJOmRgCpWVV7km9u6aHZONBKKdv75Hnu1tEIoOk2Dt-4amiigzyheOUf0CHa13mpe29zTpLiy_dsVxk1YU0U-WXsm4NomoI_0nOnl"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-none">Breakfast</h4>
+<span class="font-label text-xs font-semibold text-primary">08:30 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Appam &amp; Vegetable Stew</p>
+</div>
+<div class="flex gap-3 text-[10px] font-label font-medium uppercase tracking-tighter text-on-surface-variant">
+<span>340 kcal</span>
+<span class="text-primary/40">•</span>
+<span>P: 8g</span>
+<span class="text-primary/40">•</span>
+<span>C: 52g</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Lunch -->
+<div class="bg-surface-container rounded-2xl overflow-hidden ghost-border">
+<div class="p-5 flex gap-5">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Kerala Meal" class="w-full h-full object-cover" data-alt="Kerala sadya served on a banana leaf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5OlXjA_sW1AETrNIMtpQ2D8VdeHrFTUsCCtyfsgo6rm-0tKNn4MqtAMJSngLhJWDTmeH9UyoxY9K5JfK0dF4YQI3L7CxPFE8t4TZU_erdgz-hUcvZR6Z0K8FWKY4dIgJyDUoFKPllZy7qq-E7qcIFYN5dQRiuzUV1liFMVG7K7AwmS7Zl1aSE7D9Lv5i1-29Zri7JjoPEbsL1HgMmGMbuz8yTbP0y-u3f7ri5UfEIPTQIpio2XBBfr1xuzr8T4OpAIhxBFpivOoEG"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-none">Lunch</h4>
+<span class="font-label text-xs font-semibold text-primary">01:45 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Matta Rice &amp; Avial</p>
+</div>
+<div class="flex gap-3 text-[10px] font-label font-medium uppercase tracking-tighter text-on-surface-variant">
+<span>620 kcal</span>
+<span class="text-primary/40">•</span>
+<span>P: 18g</span>
+<span class="text-primary/40">•</span>
+<span>C: 94g</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Snacks: Glass Style -->
+<div class="glass-panel border border-white/5 rounded-2xl overflow-hidden">
+<div class="p-5 flex gap-5">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0">
+<img alt="Banana Chips" class="w-full h-full object-cover" data-alt="Traditional Kerala yellow banana chips" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCb2EAx-9PZdcyb6t8fz83vGP7E3s9LDG0W0sp2OtQgNwJHkpugsgjFGWCl75uOibarsUxV7YXSeczS4Fb_JfOVQYxGo5X99FSEuHfWBQCmNA52FOgTUaqp2FkmIALX7Ry43C9FryKYT-halNUBhxmlb_ocB75PEsnXer-3u98Afq-Ln9DwHUryN4i8D-crw79aqGJRT9Gp8AmwGHEPXMHgLcpffZ9dX1nUrIutzd0ybnkJ1FgoUPlAGpZgbO2uCtDS_KhIGDj0LI_2"/>
+</div>
+<div class="flex-1 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start">
+<h4 class="font-headline font-bold text-lg leading-none">Snacks</h4>
+<span class="font-label text-xs font-semibold text-tertiary">04:30 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Banana Chips &amp; Chai</p>
+</div>
+<div class="flex gap-3 text-[10px] font-label font-medium uppercase tracking-tighter text-on-surface-variant">
+<span class="text-tertiary">280 kcal</span>
+<span class="text-tertiary/40">•</span>
+<span>P: 2g</span>
+<span class="text-tertiary/40">•</span>
+<span>C: 32g</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dinner -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden border border-primary/10">
+<div class="p-5 flex gap-5">
+<div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-3xl" data-icon="restaurant">restaurant</span>
+</div>
+<div class="flex-1 flex flex-col justify-center">
+<div class="flex justify-between items-center">
+<h4 class="font-headline font-bold text-lg opacity-60">Dinner</h4>
+<button class="px-4 py-2 bg-gradient-to-br from-primary to-primary-container text-on-primary text-xs font-bold rounded-full shadow-lg shadow-primary/20">
+                  ADD MEAL
+                </button>
+</div>
+<p class="text-on-surface-variant/60 text-xs mt-1">Planned: Puttu &amp; Kadala Curry</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Insights Card -->
+<section class="bg-surface-container-lowest rounded-3xl p-8 mt-4 border border-outline-variant/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="bolt">bolt</span>
+<h5 class="font-headline font-bold uppercase tracking-widest text-xs text-on-surface-variant">Metabolic Peak</h5>
+</div>
+<p class="text-on-surface text-lg leading-relaxed">
+          Your insulin sensitivity is likely higher after lunch. Great job keeping the <span class="text-primary font-bold">Avial</span> portion controlled today.
+        </p>
+<div class="flex items-center gap-4 mt-2">
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-high overflow-hidden">
+<img alt="Profile" data-alt="Portrait of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC--MEMYC_WIipALvVKWW3l1RthKDzeJ0Y01l6szLfDGW5e_Z96xblnx6q-l4knZi7rcXNabJoXU4iDBQafxHsxN7g6U4mWeLEvMQwuqGXnXYsOSVyAede1VzUfbn_1ei7v3aYzrD1JjGdgG9X2yCT3p7NOcbCmm7iNmqGokzBqaqaj_Quf-szNHol2LR-EZivIgbZthBNIi6O0t9t5s__DvHxyb6Pl3wP6IdH7HKpdSRhUF9pQTfMg9vn4Zkzwub7bNR1xdpS0m3c_"/>
+</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-primary flex items-center justify-center text-[10px] font-bold text-on-primary">AI</div>
+</div>
+<span class="text-xs font-label text-on-surface-variant">Verified by HealthSync AI</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-xl border-t border-outline-variant/10 px-6 py-3 flex items-center justify-around z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="font-label text-[10px] font-medium">Daily</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" data-icon="restaurant" data-weight="fill" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-label text-[10px] font-bold">Diet</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+<span class="font-label text-[10px] font-medium">Gym</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label text-[10px] font-medium">Profile</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#201f1f",
+              "secondary-container": "#08a56e",
+              "on-primary-fixed": "#00210f",
+              "on-surface": "#e5e2e1",
+              "surface-variant": "#353534",
+              "primary-fixed-dim": "#7ed99e",
+              "outline": "#889489",
+              "on-secondary-fixed": "#002112",
+              "tertiary-container": "#e07059",
+              "error-container": "#93000a",
+              "secondary-fixed": "#7bfabb",
+              "inverse-primary": "#006d3d",
+              "tertiary-fixed": "#ffdad3",
+              "on-secondary": "#003823",
+              "secondary-fixed-dim": "#5ddda1",
+              "primary": "#7ed99e",
+              "surface-container-low": "#1c1b1b",
+              "on-tertiary": "#611205",
+              "surface-tint": "#7ed99e",
+              "on-tertiary-container": "#570b01",
+              "primary-fixed": "#9af6b8",
+              "secondary": "#5ddda1",
+              "inverse-surface": "#e5e2e1",
+              "surface-container-highest": "#353534",
+              "inverse-on-surface": "#313030",
+              "background": "#131313",
+              "surface-container-high": "#2a2a2a",
+              "surface-bright": "#393939",
+              "surface-dim": "#131313",
+              "on-error": "#690005",
+              "error": "#ffb4ab",
+              "tertiary": "#ffb4a5",
+              "on-secondary-fixed-variant": "#005234",
+              "on-background": "#e5e2e1",
+              "surface-container-lowest": "#0e0e0e",
+              "on-primary-container": "#003119",
+              "on-tertiary-fixed-variant": "#802918",
+              "on-tertiary-fixed": "#3e0500",
+              "primary-container": "#47a26b",
+              "outline-variant": "#3f4941",
+              "on-error-container": "#ffdad6",
+              "on-surface-variant": "#becabe",
+              "on-primary": "#00391d",
+              "tertiary-fixed-dim": "#ffb4a5",
+              "on-primary-fixed-variant": "#00522d",
+              "surface": "#131313",
+              "on-secondary-container": "#00311d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(53, 53, 52, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .vitality-gradient {
+            background: linear-gradient(135deg, #7ed99e 0%, #47a26b 100%);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body min-h-screen">
+<!-- Top Navigation (Shared Component Context) -->
+<header class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-transparent">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant/15">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a smiling user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEoiylEIuDC9qfjd66-KxWOnwvQbODo5pGRwmVt-_-w3C2phe6XXyF30wdfDAYVbCq8TVUu1kX8ivxOFGoMU6KcDSWxxi3bi_FnDttIz0M81haajYDM7HZFMz3Q1nTlx6g5LkINXQbx1baOmb7aSjuPRsnU3XEbLHN2Wk6uaxkCKboN4G9LqQkrNqNxxmytIbKXqoC3UsD3y73Aaxmra7wQuImjROUxn-RjX_P8askkw-trABzlp2N5-0Q6lxKOqt3lrMk1EhtXbto"/>
+</div>
+<span class="font-headline font-bold text-lg tracking-tight">HealthSync</span>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-container-high/40 glass-panel flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</header>
+<main class="pb-32">
+<!-- Hero Section -->
+<section class="relative h-[60vh] w-full overflow-hidden">
+<img alt="Avial Kerala Meal" class="w-full h-full object-cover scale-110" data-alt="Traditional Kerala Avial served in a clay pot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAXwI9zf_mdvLBqX-9w6Sm2dXEdCffhwFFwG8XPTKRZrRf4uVtMS0Opox8ZRgFGgcWMfA3XLjkVjXyQsS0GQb3H2NgIiNh_Y1HV7u4QHArHt7g-H9d0vHOz_Tn-K4HBv0GILtoqyX7l8yac1927tYdLTxzzWBekNluspmSueOsNP3CeawCj14WXCj_HUicPVsBxE01ug5SdtCjg5doj3atYPMwACD5vvKMH6VZKRIiqdnL19MJFVwC33SybZ_GMRjqHzD9nwjXsCTU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<!-- Floating Recipe Title Card -->
+<div class="absolute bottom-8 left-6 right-6">
+<div class="glass-panel p-8 rounded-xl border border-outline-variant/15 shadow-2xl">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="font-label text-xs uppercase tracking-widest text-primary mb-2 block">Traditional Kerala Cuisine</span>
+<h1 class="font-headline text-4xl font-extrabold leading-tight">Malabar Avial</h1>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-headline text-2xl font-bold text-primary">420</span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase tracking-tighter">kcal / serving</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4 mt-6">
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 text-center">
+<span class="font-label text-[10px] block text-on-surface-variant mb-1">PROTEIN</span>
+<span class="font-headline font-bold text-on-surface">12g</span>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 text-center">
+<span class="font-label text-[10px] block text-on-surface-variant mb-1">CARBS</span>
+<span class="font-headline font-bold text-on-surface">34g</span>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 text-center">
+<span class="font-label text-[10px] block text-on-surface-variant mb-1">FAT</span>
+<span class="font-headline font-bold text-on-surface">28g</span>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 text-center">
+<span class="font-label text-[10px] block text-on-surface-variant mb-1">FIBER</span>
+<span class="font-headline font-bold text-on-surface">8g</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Content Area -->
+<div class="px-6 space-y-12 mt-10">
+<!-- Quick Info Bento -->
+<section class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col justify-between border border-outline-variant/10">
+<span class="material-symbols-outlined text-primary mb-4" style="font-variation-settings: 'FILL' 1;">timer</span>
+<div>
+<p class="font-label text-xs text-on-surface-variant">Prep Time</p>
+<p class="font-headline font-bold text-lg text-on-surface">45 Mins</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-5 flex flex-col justify-between border border-outline-variant/10">
+<span class="material-symbols-outlined text-tertiary mb-4" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<div>
+<p class="font-label text-xs text-on-surface-variant">Servings</p>
+<p class="font-headline font-bold text-lg text-on-surface">04 People</p>
+</div>
+</div>
+</section>
+<!-- Ingredients -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="font-headline text-2xl font-bold">Ingredients</h2>
+<span class="font-label text-xs text-primary font-semibold tracking-wide">12 ITEMS</span>
+</div>
+<div class="space-y-3">
+<div class="bg-surface-container rounded-xl p-4 flex items-center gap-4 transition-transform active:scale-[0.98]">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">eco</span>
+</div>
+<div class="flex-1">
+<p class="font-headline font-semibold text-on-surface">Mixed Vegetables</p>
+<p class="font-label text-xs text-on-surface-variant">Drumstick, Yam, Carrot, Bean</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-on-surface">500g</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">grain</span>
+</div>
+<div class="flex-1">
+<p class="font-headline font-semibold text-on-surface">Grated Coconut</p>
+<p class="font-label text-xs text-on-surface-variant">Freshly shredded</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-on-surface">1.5 Cups</p>
+</div>
+</div>
+<div class="bg-surface-container rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">opacity</span>
+</div>
+<div class="flex-1">
+<p class="font-headline font-semibold text-on-surface">Coconut Oil</p>
+<p class="font-label text-xs text-on-surface-variant">Virgin cold pressed</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-on-surface">2 tbsp</p>
+</div>
+</div>
+<div class="bg-surface-container-high rounded-xl p-4 flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">local_pizza</span>
+</div>
+<div class="flex-1">
+<p class="font-headline font-semibold text-on-surface">Sour Yogurt</p>
+<p class="font-label text-xs text-on-surface-variant">Whisked smooth</p>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-on-surface">1/2 Cup</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Preparation Steps -->
+<section>
+<h2 class="font-headline text-2xl font-bold mb-6">Preparation Steps</h2>
+<div class="space-y-8 relative">
+<!-- Vertical Line Connecting Steps -->
+<div class="absolute left-4 top-2 bottom-2 w-[1px] bg-outline-variant/20"></div>
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full vitality-gradient flex items-center justify-center z-10">
+<span class="font-headline font-bold text-on-primary-fixed text-xs">01</span>
+</div>
+<h3 class="font-headline font-bold text-lg mb-2">Prepare the Base</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed">
+                            Wash and cut all vegetables into 2-inch long thick strips. Cook them with turmeric, salt, and very little water until they are tender but not mushy.
+                        </p>
+</div>
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center z-10 border border-outline-variant/30">
+<span class="font-headline font-bold text-on-surface text-xs">02</span>
+</div>
+<h3 class="font-headline font-bold text-lg mb-2">The Coconut Grind</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed">
+                            Coarsely grind grated coconut, green chilies, and cumin seeds. Avoid adding water; the paste should be thick and textured, not a fine puree.
+                        </p>
+</div>
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center z-10 border border-outline-variant/30">
+<span class="font-headline font-bold text-on-surface text-xs">03</span>
+</div>
+<h3 class="font-headline font-bold text-lg mb-2">Combine &amp; Simmer</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed">
+                            Add the coconut mixture to the cooked vegetables. Mix gently to avoid breaking the pieces. Let it simmer on low heat for 3-5 minutes until the raw smell disappears.
+                        </p>
+</div>
+<!-- Visual Callout within steps -->
+<div class="bg-tertiary-container/10 border border-tertiary-container/20 rounded-xl p-6 my-4">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-tertiary">tips_and_updates</span>
+<span class="font-headline font-bold text-tertiary uppercase text-xs tracking-widest">Chef's Secret</span>
+</div>
+<p class="font-body text-on-surface text-sm italic">
+                            The soul of Avial lies in the raw coconut oil added at the very end. Never skip the curry leaves!
+                        </p>
+</div>
+<div class="relative pl-12">
+<div class="absolute left-0 top-0 w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center z-10 border border-outline-variant/30">
+<span class="font-headline font-bold text-on-surface text-xs">04</span>
+</div>
+<h3 class="font-headline font-bold text-lg mb-2">Final Seasoning</h3>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed">
+                            Turn off the heat. Stir in the whisked yogurt. Finally, drizzle fresh coconut oil over the dish and throw in a handful of fresh curry leaves. Cover and let sit for 5 minutes.
+                        </p>
+</div>
+</div>
+</section>
+<!-- Bottom Action -->
+<div class="flex gap-4 pt-4">
+<button class="flex-1 h-14 vitality-gradient rounded-full font-headline font-bold text-on-primary-fixed flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">play_circle</span>
+                    Cook Now
+                </button>
+<button class="w-14 h-14 bg-surface-container-high rounded-full flex items-center justify-center border border-outline-variant/20">
+<span class="material-symbols-outlined text-on-surface">bookmark</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Shared Component) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 px-6 py-4 bg-background/80 backdrop-blur-xl border-t border-outline-variant/10">
+<div class="max-w-md mx-auto flex justify-between items-center">
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">calendar_today</span>
+<span class="font-label text-[10px] text-on-surface-variant">Daily</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+<span class="font-label text-[10px] text-primary">Diet</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">fitness_center</span>
+<span class="font-label text-[10px] text-on-surface-variant">Gym</span>
+</div>
+<div class="flex flex-col items-center gap-1 group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">person</span>
+<span class="font-label text-[10px] text-on-surface-variant">Profile</span>
+</div>
+</div>
+</nav>
+</body></html>

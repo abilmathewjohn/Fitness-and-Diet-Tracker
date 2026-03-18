@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand Colors -->
+    <color name="fitness_primary">#4CAF50</color>
+    <color name="fitness_primary_variant">#388E3C</color>
+    <color name="fitness_secondary">#FF9800</color>
+    <color name="fitness_accent">#00BCD4</color>
+
+    <!-- UI Colors -->
+    <color name="fitness_background">#F8F9FA</color>
+    <color name="fitness_surface">#FFFFFF</color>
+    <color name="fitness_error">#D32F2F</color>
+    <color name="fitness_on_primary">#FFFFFF</color>
+    <color name="fitness_on_background">#212121</color>
+
+    <!-- Legacy/Default names for compatibility with Capacitor/Plugins -->
+    <color name="colorPrimary">@color/fitness_primary</color>
+    <color name="colorPrimaryDark">@color/fitness_primary_variant</color>
+    <color name="colorAccent">@color/fitness_secondary</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

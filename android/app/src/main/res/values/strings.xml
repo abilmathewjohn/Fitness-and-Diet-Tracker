@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FitTrack Kerala</string>
+    <string name="title_activity_main">FitTrack Kerala</string>
+    <string name="package_name">com.fittrack.kerala</string>
+    <string name="custom_url_scheme">com.fittrack.kerala</string>
+</resources>

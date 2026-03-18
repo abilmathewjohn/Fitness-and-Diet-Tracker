@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HealthSync AI Coach</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#5ddda1",
+              "on-primary-fixed": "#00210f",
+              "on-surface": "#e5e2e1",
+              "surface-container": "#201f1f",
+              "outline-variant": "#3f4941",
+              "secondary-fixed": "#7bfabb",
+              "primary-fixed-dim": "#7ed99e",
+              "on-tertiary-fixed": "#3e0500",
+              "surface-bright": "#393939",
+              "background": "#131313",
+              "tertiary-container": "#e07059",
+              "on-surface-variant": "#becabe",
+              "on-error": "#690005",
+              "surface-tint": "#7ed99e",
+              "secondary-container": "#08a56e",
+              "on-primary-fixed-variant": "#00522d",
+              "primary": "#7ed99e",
+              "surface-container-low": "#1c1b1b",
+              "surface-container-high": "#2a2a2a",
+              "on-primary": "#00391d",
+              "inverse-primary": "#006d3d",
+              "surface-container-highest": "#353534",
+              "on-secondary-fixed-variant": "#005234",
+              "on-secondary": "#003823",
+              "on-background": "#e5e2e1",
+              "tertiary-fixed-dim": "#ffb4a5",
+              "primary-container": "#47a26b",
+              "tertiary-fixed": "#ffdad3",
+              "on-secondary-fixed": "#002112",
+              "surface-dim": "#131313",
+              "surface": "#131313",
+              "error": "#ffb4ab",
+              "primary-fixed": "#9af6b8",
+              "surface-variant": "#353534",
+              "outline": "#889489",
+              "inverse-on-surface": "#313030",
+              "inverse-surface": "#e5e2e1",
+              "secondary": "#5ddda1",
+              "on-secondary-container": "#00311d",
+              "tertiary": "#ffb4a5",
+              "on-primary-container": "#003119",
+              "on-tertiary-container": "#570b01",
+              "on-tertiary": "#611205",
+              "surface-container-lowest": "#0e0e0e",
+              "on-tertiary-fixed-variant": "#802918",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Manrope"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      body {
+        background-color: #0e0e0e;
+        color: #e5e2e1;
+      }
+      .glass-card {
+        background: rgba(53, 53, 52, 0.4);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .vitality-glow {
+        filter: drop-shadow(0 0 8px #7ed99e);
+      }
+      .terracotta-glow {
+        filter: drop-shadow(0 0 8px #ffb4a5);
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body selection:bg-primary selection:text-on-primary">
+<header class="fixed top-0 left-0 right-0 z-50 px-6 py-4 flex items-center justify-between bg-surface-container-lowest/80 backdrop-blur-md">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a smiling young man profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkw3YZvJ3zHz5yIUpn40GYUUTfIbRDVNYaXgQI6uEmwUniJyX4jjmShH8tzXsIzWSH2xuXAbNEjljHMKULVz71QqWfkkG3yn6bQ-EcBOXfUjh_8WGZifvVhIAMOJvs4fAhRqgDsyD9caDu5fy91u8ZEUBmj53hUf3QqaixU5xIBmrHHzEjn6OZsoEWk8wspB-TIwFogFEiYxC1E9mrltR5DVCEZHL1J2EiZaJ01fni3Tw-Vj3Ay_E5-x5qbsU9jzGc3V9o-Jqgd61b"/>
+</div>
+<span class="font-headline font-extrabold text-xl tracking-tight">HealthSync</span>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container">
+<span class="material-symbols-outlined text-on-surface">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto">
+<div class="mb-10">
+<h1 class="font-headline text-4xl font-extrabold mb-2">AI Coach</h1>
+<p class="font-label text-sm text-on-surface-variant opacity-70">Synchronizing your biometric data for today's peak performance.</p>
+</div>
+<section class="mb-12 relative overflow-hidden rounded-3xl bg-surface-container-lowest p-8 shadow-2xl">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h2 class="font-headline text-lg font-bold">Target Zones</h2>
+<p class="font-label text-xs text-primary">3 Areas Identified</p>
+</div>
+<div class="glass-card px-3 py-1 rounded-full border border-outline-variant/15">
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Focus: Hypertrophy</span>
+</div>
+</div>
+<div class="relative flex justify-center py-4">
+<div class="relative w-64 h-96">
+<img alt="Muscular Silhouette" class="w-full h-full object-contain opacity-20 grayscale" data-alt="Abstract darkened silhouette of human muscular system anatomy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyCLyjFaMnNjhn6-kVF6-rXaUPXzRO03UE4F3rqMCpMIrXY8TFE2b54MairECOXrFVHgvIO2anTysbRzQrXt5cyvV57eBfw3FeEfoiw4qm4zd3a_zyKOB9OkK-T1qBCPLN2jQabtNjyBcpXxZWy7EHRBocqdKwSA9rJnS-Yj7fKSyodqkVcaP7VxSbncRIA0DVzEtt3KpLE3Np0zHbuWuwfoHfwkHfY1BrlXzRwud2hGpX44eqzHEJB0aHRzPUUuyQ6gLsf7W5UVAT"/>
+<div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-4">
+<div class="w-4 h-4 bg-primary rounded-full vitality-glow animate-pulse"></div>
+</div>
+<div class="absolute top-1/3 left-1/3">
+<div class="w-4 h-4 bg-primary rounded-full vitality-glow animate-pulse delay-75"></div>
+</div>
+<div class="absolute top-1/3 right-1/3">
+<div class="w-4 h-4 bg-primary rounded-full vitality-glow animate-pulse delay-150"></div>
+</div>
+<div class="absolute top-[45%] left-1/2 -translate-x-1/2">
+<div class="w-6 h-6 bg-primary/40 rounded-full border-2 border-primary vitality-glow flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+</div>
+<div class="absolute top-1/2 right-4 glass-card p-3 rounded-xl border border-outline-variant/15 max-w-[120px]">
+<p class="font-label text-[10px] text-on-surface-variant mb-1">Active Zone</p>
+<p class="font-headline text-sm font-bold">Chest &amp; Core</p>
+</div>
+</div>
+</div>
+</section>
+<section class="space-y-6">
+<div class="flex items-center justify-between px-2">
+<h3 class="font-headline font-bold text-xl">Live Coaching</h3>
+<span class="font-label text-xs text-on-surface-variant">Real-time adjustments</span>
+</div>
+<div class="glass-card rounded-3xl p-6 border border-outline-variant/10 relative overflow-hidden group transition-all duration-300 hover:bg-surface-container-high/60">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl">fitness_center</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary">Target: Core Reduction</span>
+</div>
+<h4 class="font-headline text-2xl font-extrabold mb-2">Mountain Climbers</h4>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed mb-6">Your metabolic rate is peaking. Perform 3 sets of 45 seconds to maximize abdominal engagement during this window.</p>
+<button class="bg-gradient-to-br from-primary to-primary-container px-6 py-3 rounded-full flex items-center gap-2 transition-transform active:scale-95">
+<span class="font-headline font-bold text-on-primary text-sm">Start Set</span>
+<span class="material-symbols-outlined text-on-primary text-lg">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="glass-card rounded-3xl p-6 border border-outline-variant/10 relative overflow-hidden group transition-all duration-300 hover:bg-surface-container-high/60">
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl text-tertiary">restaurant</span>
+</div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label text-[10px] uppercase tracking-widest text-tertiary">Nutrition Opportunity</span>
+</div>
+<div class="flex gap-4 items-start">
+<div class="flex-1">
+<h4 class="font-headline text-2xl font-extrabold mb-2">Kerala-style egg roast</h4>
+<p class="font-body text-on-surface-variant text-sm leading-relaxed">Perfect protein-to-carb ratio for your recovery profile. High spice content supports thermogenesis.</p>
+</div>
+<div class="w-20 h-20 rounded-2xl overflow-hidden bg-surface-container-lowest">
+<img alt="Healthy Meal" class="w-full h-full object-cover" data-alt="Traditional Kerala-style egg roast dish with rich red spices" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTjfnq1-DNYm0N2RDpe0tnWK-NVMqPrJnWufMoXSuLQBZQQw3JeAqKIiTkpfFR1iUzE14u9wjVfdhrTskt0GqwMtZ50MQypFYTy_hXdh9R6ZLFEofEjnoJTK4wEHXaFzQ5JHbQbnVUtTXuxeuEQ4BS53d0wJVp3F0TE-z3G0nTNh47Bu_n4xw0K1B2XH-1vkqp-qk1VnzZvD_208xnba5loIxbtcn1mvbMOLKXNtkBgsd7RKVoCKdvnOs2jxOvxAQpLc0noLwDFDg1"/>
+</div>
+</div>
+<div class="mt-6 flex gap-6">
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase">Protein</p>
+<p class="font-headline font-bold text-lg">24g</p>
+</div>
+<div>
+<p class="font-label text-[10px] text-on-surface-variant uppercase">Carbs</p>
+<p class="font-headline font-bold text-lg">18g</p>
+</div>
+<div class="ml-auto">
+<button class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant/20 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-on-surface">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-surface-container-lowest/90 backdrop-blur-xl border-t border-outline-variant/10 px-6 py-4 z-50">
+<div class="flex justify-between items-center max-w-lg mx-auto">
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">calendar_today</span>
+<span class="font-label text-[10px] text-on-surface-variant">Daily</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">restaurant</span>
+<span class="font-label text-[10px] text-on-surface-variant">Diet</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">fitness_center</span>
+<span class="font-label text-[10px] text-on-surface-variant">Gym</span>
+</div>
+<div class="flex flex-col items-center gap-1 group cursor-pointer">
+<div class="relative">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+<div class="absolute -top-1 -right-1 w-2 h-2 bg-tertiary rounded-full terracotta-glow"></div>
+</div>
+<span class="font-label text-[10px] text-primary font-bold">AI Coach</span>
+</div>
+</div>
+</nav>
+</body></html>
